@@ -94,7 +94,7 @@ export async function waitForTransaction<T = unknown>(
     }
 
     throw new NetworkError(
-      `Unexpected transaction status for ${hash}: ${response.status}`,
+      `Unexpected transaction status for ${hash}: ${(response as { status: string }).status}`,
     );
   }
 }

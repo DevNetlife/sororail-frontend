@@ -18,17 +18,10 @@
  * 2. Skipped periods are forfeited, not banked. A payee who forgets for three
  *    periods gets one charge when they remember, not three.
  */
-import {
-  ContractError,
-  KeypairSigner,
-  RecurringClient,
-  fromStroops,
-  toUnixSeconds,
-  ratePerSecond,
-  seconds,
-  days,
-} from "../src/index.js";
+import { ContractError, KeypairSigner, RecurringClient, fromStroops } from "../src/index.js";
 import { NETWORK, RPC_URL, TOKEN, required } from "./_shared.js";
+
+import { TokenClient, check, checkEqual, waitUntil } from "./support.js";
 
 async function main(): Promise<void> {
   const signer = new KeypairSigner(required("SOROBAN_SECRET_KEY"));
@@ -122,7 +115,7 @@ async function main(): Promise<void> {
   }
 
   // Either party can cancel, effective immediately.
-  const cancel = await recurring.cancel(signer.publicKey);
+  const cancel = await recurring.cancel();
   console.log("\ncancelled", (await cancel.signAndSend(signer)).hash);
   const final = await recurring.get();
   console.log("charges taken:", final.periodsCharged);

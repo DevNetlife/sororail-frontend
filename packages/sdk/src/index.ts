@@ -61,7 +61,7 @@
  */
 
 export { BaseClient, PreparedCall } from "./clients/base.js";
-export type { ClientOptions, SentCall } from "./clients/base.js";
+export type { ClientOptions, SentCall, SimulatedResources } from "./clients/base.js";
 export { TESTNET_DEFAULTS } from "./config.js";
 
 export { EscrowClient } from "./clients/escrow.js";
@@ -114,9 +114,12 @@ export {
   STROOPS_DECIMALS,
   formatAmount,
   fromStroops,
+  parseAmountInput,
   requirePositive,
   toStroops,
 } from "./utils/amounts.js";
+
+export { batchRead, batchReadSafe } from "./utils/batch.js";
 
 export {
   toUnixSeconds,
