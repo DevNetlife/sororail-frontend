@@ -112,9 +112,12 @@ export {
   STROOPS_DECIMALS,
   formatAmount,
   fromStroops,
+  parseAmountInput,
   requirePositive,
   toStroops,
 } from "./utils/amounts.js";
+
+export { batchRead, batchReadSafe } from "./utils/batch.js";
 
 export {
   toUnixSeconds,
